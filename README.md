@@ -1,5 +1,7 @@
 # thumbnail-app
 
+[![Test](https://github.com/DiegoLucero22/thumbnail-app/actions/workflows/test.yml/badge.svg)](https://github.com/DiegoLucero22/thumbnail-app/actions/workflows/test.yml)
+
 Minimal Electron app: pick an image and it saves a 200px-wide thumbnail next to the
 original (`photo.jpg` → `photo.thumb.jpg`), keeping the aspect ratio.
 
