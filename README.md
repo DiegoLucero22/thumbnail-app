@@ -12,9 +12,11 @@ Note: an existing `*.thumb.*` file is overwritten.
 ## Usage
 
 ```sh
-npm install
-npm start   # open the app
-npm test    # run tests (node:test)
+pnpm install
+pnpm start   # open the app
+pnpm test    # run tests (node:test)
 ```
 
-Requires Node.js 20+.
+Requires Node.js 20+ and [pnpm](https://pnpm.io) 10+. Only Electron's install script is
+allowed to run (`onlyBuiltDependencies` in `pnpm-workspace.yaml`); it downloads the
+Electron binary.
