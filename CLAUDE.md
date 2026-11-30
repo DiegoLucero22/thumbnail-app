@@ -14,7 +14,7 @@ Esta app es solo una excusa para practicar el pipeline.
 
 ## Plan
 0. Repo + app mínima con un test ✅
-1. Tests automáticos en cada push (GitHub Actions)
+1. Tests automáticos en cada push (GitHub Actions) ✅
 2. Build en la nube con artefacto descargable
 3. Proteger main: exigir que el workflow pase antes de mergear
 4. Release automático al crear un tag
