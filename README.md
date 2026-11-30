@@ -28,7 +28,13 @@ Electron Forge. Only the install scripts of `electron` (downloads the Electron b
 
 ## CI
 
-`.github/workflows/ci.yml` runs the tests on every push and pull request. If they pass,
-it builds the app on Linux (`.deb`), macOS (`.zip`) and Windows (Squirrel `Setup.exe`)
-and uploads each as a downloadable artifact on the workflow run page. Builds are
-unsigned.
+`.github/workflows/ci.yml` runs the tests on every push and pull request (Node version
+from `.nvmrc`). If they pass, it builds the app on Linux x64 (`.deb`), macOS arm64
+(`.zip`, Apple Silicon only) and Windows x64 (Squirrel `Setup.exe`, plus its `RELEASES`
+and `.nupkg` update files) and uploads each as a downloadable artifact on the workflow
+run page. Builds are unsigned.
+
+`electron-winstaller` is a direct devDependency on purpose: with pnpm 10, as an optional
+dependency of the Squirrel maker it loses part of its dependency tree on Windows (`glob`,
+`lodash`, `@electron/asar@3`) because pnpm skips the Linux-only deb installer that shares
+those packages.

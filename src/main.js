@@ -40,12 +40,18 @@ ipcMain.handle('thumbnail:pick-and-create', async (event) => {
   }
 });
 
-app.whenReady().then(() => {
-  createWindow();
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+// Windows (Squirrel installer): on install/update/uninstall the app is launched with a
+// --squirrel-* flag. This module creates/removes shortcuts; we just quit, no window.
+if (require('electron-squirrel-startup')) {
+  app.quit();
+} else {
+  app.whenReady().then(() => {
+    createWindow();
+    app.on('activate', () => {
+      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    });
   });
-});
+}
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
