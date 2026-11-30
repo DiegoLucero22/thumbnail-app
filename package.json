@@ -4,7 +4,9 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node --test"
+    "test": "node --test",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
   },
   "license": "MIT",
   "description": "Minimal Electron app that saves a 200px-wide thumbnail next to an image",
@@ -12,7 +14,13 @@
     "jimp": "^1.7.0"
   },
   "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-deb": "^8.0.1",
+    "@electron-forge/maker-squirrel": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
     "electron": "^41.7.1"
   },
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@10.34.1",
+  "author": "DiegoLucero22"
 }

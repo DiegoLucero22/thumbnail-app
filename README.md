@@ -1,6 +1,6 @@
 # thumbnail-app
 
-[![Test](https://github.com/DiegoLucero22/thumbnail-app/actions/workflows/test.yml/badge.svg)](https://github.com/DiegoLucero22/thumbnail-app/actions/workflows/test.yml)
+[![CI](https://github.com/DiegoLucero22/thumbnail-app/actions/workflows/ci.yml/badge.svg)](https://github.com/DiegoLucero22/thumbnail-app/actions/workflows/ci.yml)
 
 Minimal Electron app: pick an image and it saves a 200px-wide thumbnail next to the
 original (`photo.jpg` → `photo.thumb.jpg`), keeping the aspect ratio.
@@ -17,8 +17,18 @@ Note: an existing `*.thumb.*` file is overwritten.
 pnpm install
 pnpm start   # open the app
 pnpm test    # run tests (node:test)
+pnpm make    # build distributables into out/make (Electron Forge)
 ```
 
-Requires Node.js 20+ and [pnpm](https://pnpm.io) 10+. Only Electron's install script is
-allowed to run (`onlyBuiltDependencies` in `pnpm-workspace.yaml`); it downloads the
-Electron binary.
+Requires Node.js 24 (see `.nvmrc`) and pnpm, pinned via `packageManager` in
+`package.json` (`corepack enable pnpm`). `node-linker=hoisted` in `.npmrc` is required by
+Electron Forge. Only the install scripts of `electron` (downloads the Electron binary) and
+`electron-winstaller` (picks the 7-Zip binary for Squirrel) are allowed to run
+(`onlyBuiltDependencies` in `pnpm-workspace.yaml`).
+
+## CI
+
+`.github/workflows/ci.yml` runs the tests on every push and pull request. If they pass,
+it builds the app on Linux (`.deb`), macOS (`.zip`) and Windows (Squirrel `Setup.exe`)
+and uploads each as a downloadable artifact on the workflow run page. Builds are
+unsigned.
