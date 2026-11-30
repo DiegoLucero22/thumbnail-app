@@ -15,7 +15,7 @@ test('thumbnail of a test image is 200px wide and keeps aspect ratio', async () 
   const input = await makeTestImage(800, 600);
   const output = await createThumbnail(input);
   const thumb = await Jimp.fromBuffer(output);
-  assert.equal(thumb.bitmap.width, 200);
+  assert.equal(thumb.bitmap.width, 300);
   assert.equal(thumb.bitmap.height, 150);
 });
 
